@@ -1,0 +1,101 @@
+name: 构建安卓 APK
+
+# 手机网页上传版：文件都是平铺的，CI 里自动归位成 www/ 目录结构
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - name: 拉取仓库
+        uses: actions/checkout@v4
+
+      - name: 准备 Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 准备 JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: 准备 Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: 安装 Node 依赖
+        run: npm install --no-audit --no-fund
+
+      # 手机上传的文件没有文件夹层级，这里按 Capacitor 要求还原
+      - name: 还原 www 目录结构
+        run: |
+          mkdir -p www/css www/js www/icons
+          for f in index.html manifest.webmanifest sw.js; do
+            if [ -f "$f" ]; then mv -f "$f" "www/$f"; fi
+          done
+          if [ -f style.css ]; then mv -f style.css www/css/style.css; fi
+          if [ -f app.js ]; then mv -f app.js www/js/app.js; fi
+          if [ -f icon-192.png ]; then mv -f icon-192.png www/icons/icon-192.png; fi
+          if [ -f icon-512.png ]; then mv -f icon-512.png www/icons/icon-512.png; fi
+          test -f www/index.html || { echo "缺少 index.html"; exit 1; }
+          test -f www/css/style.css || { echo "缺少 style.css"; exit 1; }
+          test -f www/js/app.js || { echo "缺少 app.js"; exit 1; }
+
+      - name: 现场生成安卓各密度图标
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 make_android_icons.py
+
+      - name: 生成安卓工程并同步网页资源
+        run: |
+          npx cap add android
+          npx cap sync android
+          cp -r android-res/. android/app/src/main/res/
+
+      - name: 安装 Android 36 构建组件
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKM" ]; then SDKM="sdkmanager"; fi
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" --install "platforms;android-36" "build-tools;36.0.0" "platform-tools" > /dev/null
+
+      - name: 固定 debug 签名（以后改版能直接覆盖安装，数据不丢）
+        run: |
+          mkdir -p "$HOME/.android"
+          cp debug.keystore "$HOME/.android/debug.keystore"
+
+      - name: 构建 Debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: 整理产物
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk daily-tasks.apk
+
+      - name: 上传构建产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-tasks-apk
+          path: daily-tasks.apk
+          retention-days: 30
+
+      - name: 发布到 Releases（手机直接下载）
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-${{ github.run_number }}
+          name: 每日任务 APK #${{ github.run_number }}
+          body: |
+            自动构建，点下方 Assets 里的 daily-tasks.apk 下载后直接安装到安卓手机。
+            小米手机安装时请允许「安装未知来源应用」。
+            这是自用 debug 签名包，装自己手机没问题，不能用于上架应用商店。
+          files: daily-tasks.apk

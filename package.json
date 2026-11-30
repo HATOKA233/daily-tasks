@@ -1,0 +1,20 @@
+{
+  "name": "daily-tasks",
+  "version": "1.0.0",
+  "private": true,
+  "description": "每日任务 · 液态积累值安卓 App",
+  "scripts": {
+    "sync": "cap sync android",
+    "prepare:android": "cap add android && cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.6.3",
+    "@capacitor/core": "8.6.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

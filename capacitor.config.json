@@ -1,0 +1,12 @@
+{
+  "appId": "com.dailytasks.app",
+  "appName": "每日任务",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true
+  }
+}
