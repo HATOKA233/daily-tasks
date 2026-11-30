@@ -1,0 +1,48 @@
+name: 构建安卓 APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21'}
+      - uses: android-actions/setup-android@v3
+      - name: 还原目录并构建
+        run: |
+          set -e
+          mkdir -p www/css www/js www/icons
+          for f in index.html manifest.webmanifest sw.js; do
+            if [ -f "$f" ]; then mv "$f" www/; fi
+          done
+          if [ -f style.css ]; then mv style.css www/css/; fi
+          if [ -f app.js ]; then mv app.js www/js/; fi
+          if [ -f icon-192.png ]; then mv icon-192.png www/icons/; fi
+          if [ -f icon-512.png ]; then mv icon-512.png www/icons/; fi
+          test -f www/index.html
+          python3 -m pip install --quiet pillow
+          python3 make_android_icons.py
+          npm install --no-audit --no-fund
+          npx cap add android
+          npx cap sync android
+          cp -r android-res/. android/app/src/main/res/
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" --install "platforms;android-36" "build-tools;36.0.0" "platform-tools" > /dev/null
+          mkdir -p "$HOME/.android"
+          cp debug.keystore "$HOME/.android/debug.keystore"
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+          cp app/build/outputs/apk/debug/app-debug.apk ../daily-tasks.apk
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-${{ github.run_number }}
+          files: daily-tasks.apk
