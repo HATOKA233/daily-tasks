@@ -1,6 +1,6 @@
 {
-  "name": "每日任务 · リコリス日課",
-  "short_name": "日課",
+  "name": "每日任务",
+  "short_name": "每日任务",
   "description": "リコリス日課 — 逆光奶油白的明亮每日清单，积累值以液态流体与绯红花瓣呈现",
   "lang": "zh-CN",
   "start_url": "./",
