@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="每日任务">
 <meta name="color-scheme" content="light">
-<title>每日任务</title>
+<title>每日任务 · リコリス日課</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="icon" href="icons/icon-192.png">
@@ -37,14 +37,14 @@
       <g transform="rotate(330 32 32)"><path d="M32 31 L32 7" stroke="currentColor" stroke-width="1.1" opacity=".75"/><circle cx="32" cy="6" r="1.7" fill="currentColor"/></g>
       <circle cx="32" cy="32" r="2.4" fill="currentColor"/>
     </svg></span>
-        <span class="brand-name" data-i18n="brandName">每日任务</span>
-        <span class="brand-kana" data-i18n="brandKana">今日任务清单 · 逐项完成</span>
+        <span class="brand-name">リコリス日課</span>
+        <span class="brand-kana">Lycoris Diary ☕ 今日の任務</span>
       </div>
       <p class="eyebrow" id="dateText">—</p>
-      <h1 class="greeting" id="greeting">今日任务清单</h1>
-      <p class="quote-line"><span class="quote-mark">”</span><span id="dailyQuote">勾一项，少一项。</span></p>
+      <h1 class="greeting" id="greeting">今天也一点点来 ✨</h1>
+      <p class="quote-line"><span class="quote-mark">”</span><span id="dailyQuote">今日も、ゆっくりでいいよ。</span></p>
     </div>
-    <button class="icon-btn" id="settingsBtn" aria-label="设置" data-i18n-aria="settingsTitle">
+    <button class="icon-btn" id="settingsBtn" aria-label="设置">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.5 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.6-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.88l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.6V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.14.63.68 1.1 1.32 1.2H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
     </button>
   </header>
@@ -52,24 +52,24 @@
   <!-- 今日 -->
   <main class="view active" id="viewToday">
     <section class="progress-card">
+      <span class="hud-tag">MISSION <b id="missionNo">01</b></span>
       <span class="hud-corner tl"></span><span class="hud-corner tr"></span>
       <span class="hud-corner bl"></span><span class="hud-corner br"></span>
       <div class="liquid-orb" id="orb">
         <canvas class="water-canvas" id="orbCanvas"></canvas>
-        <div class="orb-text"><strong id="orbPct">0%</strong><span data-i18n="orbLabel">今日进度</span></div>
+        <div class="orb-text"><strong id="orbPct">0%</strong><span>今日进度</span></div>
       </div>
       <div class="progress-info">
-        <p class="progress-title" id="progressTitle">待办 · 未开始</p>
-        <p class="progress-sub" id="progressSub">今日完成 0 / 0 项</p>
-        <p class="mission-kana" data-i18n="missionKana">勾选后自动计入进度</p>
-        <div class="streak-pill" id="streakPill">连续完成 0 天</div>
+        <p class="progress-title" id="progressTitle">还没开始，先勾一个？</p>
+        <p class="progress-sub" id="progressSub">今日完成 0 / 0 項</p>
+        <p class="mission-kana">一歩ずつでいいよ ☕</p>
+        <div class="streak-pill" id="streakPill">🔥 连续 0 天</div>
       </div>
     </section>
 
     <div class="section-head">
-      <h2 data-i18n="sectionTitle">今日任务</h2>
-      <span class="count-badge" id="taskCount">0 项待办</span>
-      <span class="hud-tag">MISSION <b id="missionNo">01</b></span>
+      <h2>今日任务</h2>
+      <span class="count-badge" id="taskCount">0 项</span>
     </div>
 
     <div class="task-list" id="taskList"></div>
@@ -90,54 +90,54 @@
       <g transform="rotate(330 32 32)"><path d="M32 31 L32 7" stroke="currentColor" stroke-width="1.1" opacity=".75"/><circle cx="32" cy="6" r="1.7" fill="currentColor"/></g>
       <circle cx="32" cy="32" r="2.4" fill="currentColor"/>
     </svg></div>
-      <p class="empty-title" data-i18n="emptyTitle">清单为空</p>
-      <p class="empty-sub" data-i18n="emptySub">点「＋」添加今日待办</p>
+      <p class="empty-title">おかえりなさい</p>
+      <p class="empty-sub">今日の任務はまだ届いてないよ。＋ で追加してね</p>
     </div>
   </main>
 
   <!-- 数据 -->
   <main class="view" id="viewStats">
     <section class="panel tank-panel">
-      <div class="panel-head"><h2><span data-i18n="tankTitle">积累值</span> <em data-i18n="tankTitleEm">累计完成</em></h2><span class="panel-note" data-i18n="tankNote">晃一晃手机，水会跟着跑</span></div>
+      <div class="panel-head"><h2>积累值 <em>リコリス・ゲージ</em></h2><span class="panel-note">晃一晃手机，水会跟着跑</span></div>
       <div class="liquid-tank" id="tank">
         <canvas class="water-canvas" id="tankCanvas"></canvas>
         <div class="tank-overlay">
           <strong id="tankNum">0</strong>
-          <span id="tankHint">项累计完成 · 勾选即计入</span>
+          <span id="tankHint">項の累計 · 液面は積み重ねで上がっていく</span>
         </div>
       </div>
     </section>
 
     <section class="stat-grid">
-      <div class="stat-card"><span class="stat-label" data-i18n="statStreak">连续打卡</span><strong id="statStreak">0</strong><span class="stat-unit" data-i18n="statUnit">天</span></div>
-      <div class="stat-card"><span class="stat-label" data-i18n="statRate">近 7 天完成率</span><strong id="statRate">0</strong><span class="stat-unit">%</span></div>
+      <div class="stat-card"><span class="stat-label">連続出勤</span><strong id="statStreak">0</strong><span class="stat-unit">天</span></div>
+      <div class="stat-card"><span class="stat-label">直近 7 日の達成率</span><strong id="statRate">0</strong><span class="stat-unit">%</span></div>
     </section>
 
     <section class="panel">
-      <div class="panel-head"><h2><span data-i18n="weekTitle">近 7 天</span> <em data-i18n="weekTitleEm">完成趋势</em></h2><span class="panel-note" data-i18n="weekNote">每天勾掉的任务数</span></div>
+      <div class="panel-head"><h2>近 7 天 <em>ウィークリー</em></h2><span class="panel-note">每天勾掉的任务数</span></div>
       <div class="bars" id="weekBars"></div>
     </section>
 
     <section class="panel">
-      <div class="panel-head"><h2><span data-i18n="recentTitle">最近完成</span> <em data-i18n="recentTitleEm">完成记录</em></h2><span class="panel-note" data-i18n="recentNote">按时间倒序</span></div>
+      <div class="panel-head"><h2>最近完成 <em>足あと</em></h2><span class="panel-note">ちゃんと残るよ</span></div>
       <div class="recent-list" id="recentList"></div>
     </section>
 
-    <p class="footnote" data-i18n="footnote">数据只存在这台手机上，不会上传。</p>
+    <p class="footnote">☕ データはこの端末だけに残ります。</p>
   </main>
 
   <!-- 底部导航 -->
   <nav class="tabbar">
     <button class="tab active" data-tab="today">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18M8 15l2 2 4-4"/></svg>
-      <span><b data-i18n="tabToday">今日</b><i data-i18n="tabTodayKana"></i></span>
+      <span>今日<i>きょう</i></span>
     </button>
-    <button class="fab" id="addBtn" aria-label="添加任务" data-i18n-aria="btnAdd">
+    <button class="fab" id="addBtn" aria-label="添加任务">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
     </button>
     <button class="tab" data-tab="stats">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
-      <span><b data-i18n="tabStats">记录</b><i data-i18n="tabStatsKana"></i></span>
+      <span>记录<i>きろく</i></span>
     </button>
   </nav>
 
@@ -145,16 +145,16 @@
   <div class="mask" id="mask" hidden></div>
   <section class="sheet" id="sheet" aria-hidden="true">
     <div class="sheet-handle"></div>
-    <h2 class="sheet-title" id="sheetTitle">添加待办</h2>
-    <label class="field-label" for="titleInput" data-i18n="fieldLabel">任务名称</label>
+    <h2 class="sheet-title" id="sheetTitle">新建任务</h2>
+    <label class="field-label" for="titleInput">要做什么</label>
     <input class="text-input" id="titleInput" type="text" maxlength="60" placeholder="例如：读 20 页书" autocomplete="off">
     <div class="switch-row">
-      <div><p class="switch-title" data-i18n="switchTitle">每天重复</p><p class="switch-sub" data-i18n="switchSub">每天自动出现在今日清单</p></div>
+      <div><p class="switch-title">每天重复</p><p class="switch-sub">每天自动出现在今日清单</p></div>
       <button class="switch" id="repeatSwitch" role="switch" aria-checked="true"><span></span></button>
     </div>
     <div class="sheet-actions">
-      <button class="btn-ghost" id="cancelBtn" data-i18n="btnCancel">取消</button>
-      <button class="btn-primary" id="saveBtn">加入清单</button>
+      <button class="btn-ghost" id="cancelBtn">取消</button>
+      <button class="btn-primary" id="saveBtn">添加任务</button>
     </div>
   </section>
 
@@ -162,7 +162,7 @@
   <div class="mask" id="settingsMask" hidden></div>
   <section class="sheet sheet-small" id="settingsSheet" aria-hidden="true">
     <div class="sheet-handle"></div>
-    <h2 class="sheet-title"><span data-i18n="settingsTitle">设置</span> <em data-i18n="settingsTitleEm">偏好</em></h2>
+    <h2 class="sheet-title">设置 <em>せってい</em></h2>
     <div class="mode-card"><span class="seal mini"><svg class="lyco-flower" viewBox="0 0 64 64" aria-hidden="true" >
       <path d="M32 31 C27 23 26 13 32 5 C36 13 37 23 32 31 Z" fill="currentColor" opacity=".9" transform="rotate(0 32 32)"/>
       <path d="M32 31 C27 23 26 13 32 5 C36 13 37 23 32 31 Z" fill="currentColor" opacity=".9" transform="rotate(60 32 32)"/>
@@ -178,46 +178,18 @@
       <g transform="rotate(330 32 32)"><path d="M32 31 L32 7" stroke="currentColor" stroke-width="1.1" opacity=".75"/><circle cx="32" cy="6" r="1.7" fill="currentColor"/></g>
       <circle cx="32" cy="32" r="2.4" fill="currentColor"/>
     </svg></span>
-      <div><p data-i18n="modeTitle">莉可莉丝模式</p><small data-i18n="modeDesc">今日任务清单 · 液态积累 · 数据仅存本机</small></div></div>
-
-    <div class="lang-row">
-      <div class="lang-head"><p id="langTitleText">界面语言</p><small id="langHint">简体中文 / 日本語 · 切换后立刻生效，任务数据不变</small></div>
-      <div class="lang-chips">
-        <button class="lang-chip on" data-lang="zh" id="langChipZh" aria-pressed="true">简体中文</button>
-        <button class="lang-chip" data-lang="ja" id="langChipJa" aria-pressed="false">日本語</button>
-      </div>
-    </div>
-
-    <div class="sfx-row">
-      <div class="sfx-head">
-        <div class="sfx-head-text">
-          <p id="sfxTitle">点击音效</p>
-          <small id="sfxHint">勾选、按钮、完成全部时播放 · 点下面任一音效即可试听并设为当前</small>
-        </div>
-        <button class="switch" id="sfxSwitch" role="switch" aria-checked="true"><span></span></button>
-      </div>
-      <div class="sfx-chips" id="sfxChips"></div>
-      <div class="sfx-clear">
-        <p id="sfxClearTitle">全部完成时</p>
-        <div class="sfx-clear-chips" id="sfxClearChips">
-          <button data-clear="follow">跟随主音</button>
-          <button data-clear="04">玻璃风铃</button>
-          <button data-clear="05">印章咔</button>
-          <button data-clear="off">静音</button>
-        </div>
-      </div>
-    </div>
-    <button class="menu-row" id="motionBtn"><span>🌊</span><div><p data-i18n="motionTitle">开启重力感应</p><small id="motionHint">晃手机，水会像真水一样荡</small></div></button>
-    <button class="menu-row" id="exportBtn"><span>📤</span><div><p data-i18n="exportTitle">导出数据</p><small data-i18n="exportSub">下载 JSON 备份</small></div></button>
-    <button class="menu-row" id="importBtn"><span>📥</span><div><p data-i18n="importTitle">导入数据</p><small data-i18n="importSub">从备份恢复</small></div></button>
-    <button class="menu-row danger" id="clearBtn"><span>🗑️</span><div><p data-i18n="clearTitle">清空全部数据</p><small data-i18n="clearSub">任务与打卡记录都会消失</small></div></button>
+      <div><p>リコリス・モード</p><small>珈琲と紅い花と、今日の任務。すべて端末の中だけ。</small></div></div>
+    <button class="menu-row" id="motionBtn"><span>🌊</span><div><p>重力センサー 🌊</p><small id="motionHint">端末を傾けると、水面がそっちへ流れるよ</small></div></button>
+    <button class="menu-row" id="exportBtn"><span>📤</span><div><p>导出数据</p><small>JSON でお持ち帰り</small></div></button>
+    <button class="menu-row" id="importBtn"><span>📥</span><div><p>导入数据</p><small>バックアップから復元</small></div></button>
+    <button class="menu-row danger" id="clearBtn"><span>🗑️</span><div><p>清空全部数据</p><small>任务与打卡记录都会消失</small></div></button>
     <input type="file" id="importFile" accept="application/json,.json" hidden>
-    <div class="sheet-actions"><button class="btn-ghost full" id="closeSettingsBtn" data-i18n="settingsClose">关闭</button></div>
+    <div class="sheet-actions"><button class="btn-ghost full" id="closeSettingsBtn">关闭</button></div>
   </section>
 
   <!-- 全任务完成：ALL CLEAR 印章 + 飘落花瓣 -->
   <div class="clear-layer" id="clearLayer" hidden aria-hidden="true">
-    <div class="clear-stamp"><span>ALL</span><strong>CLEAR</strong><i data-i18n="clearStampSub">今日清单：全部完成</i></div>
+    <div class="clear-stamp"><span>ALL</span><strong>CLEAR</strong><i>任務完了 ✿ おつかれさま</i></div>
     <div class="petal-fall" id="petalFall"></div>
   </div>
 
