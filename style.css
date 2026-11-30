@@ -205,3 +205,217 @@ button{cursor:pointer;border:0;background:none;color:inherit}
   .liquid-orb.celebrate,.toast.show{animation:none}
   .task.just-done .check::after{animation:none;display:none}
 }
+
+
+/* ══════════ リコリス日課 · Lycoris Diary 叠加层 ══════════
+   保留亮底与角色配色，只把红/彼岸花/咖啡店 HUD 的味道叠上去。
+   所有图形为原创几何，无外部图片、无外部字体，APK 离线可用。 */
+:root{
+  --text:#4a3336; --sub:#9b7a76; --line:#f3ddd2;
+  --primary:#ff8a6b; --primary2:#ef5670; --ribbon:#e23b57;
+  --lyco:#e23b57; --lyco-deep:#b3243b; --lyco-soft:#ff9aa2;
+  --liquid-a:#ffdca0; --liquid-b:#ff7d6e;
+  --shadow:0 10px 30px rgba(178,90,96,.13);
+}
+body::before{background:
+  radial-gradient(70% 34% at 4% 12%,rgba(176,214,178,.36),transparent 72%),
+  radial-gradient(58% 30% at 100% 4%,rgba(255,196,190,.45),transparent 72%),
+  radial-gradient(64% 34% at 90% 100%,rgba(255,178,186,.34),transparent 72%),
+  radial-gradient(80% 40% at 50% 46%,rgba(255,255,255,.6),transparent 78%)}
+
+/* 咖啡店招牌 */
+.brand-row{display:flex;align-items:center;gap:7px;margin-bottom:9px;flex-wrap:wrap}
+.seal{width:26px;height:26px;flex:none;border-radius:50%;display:grid;place-items:center;
+  color:#fffaf3;background:radial-gradient(circle at 32% 28%,#f4707c,#d02d4d 78%);
+  box-shadow:0 2px 10px rgba(210,45,77,.35),inset 0 0 0 1.5px rgba(255,255,255,.65)}
+.seal.mini{width:34px;height:34px}
+.lyco-flower{width:19px;height:19px;display:block}
+.lyco-flower.big{width:76px;height:76px;color:var(--lyco);filter:drop-shadow(0 6px 14px rgba(226,59,87,.28))}
+.brand-name{font-size:13.5px;font-weight:800;letter-spacing:.6px;color:var(--lyco-deep)}
+.brand-kana{font-size:10px;letter-spacing:.5px;color:var(--sub);white-space:nowrap}
+.quote-line{margin:9px 0 0;font-size:11.5px;color:#a06a6a;letter-spacing:.2px;line-height:1.5}
+.quote-mark{color:var(--lyco-soft);font-size:17px;font-weight:800;margin-right:2px;vertical-align:-2px}
+
+/* 进度卡：DA 风 HUD 角标 + 准星细线 */
+.progress-card{background:linear-gradient(135deg,#fff7e9,#ffece9);border-color:rgba(244,204,196,.95)}
+.progress-card::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:linear-gradient(90deg,transparent 49.8%,rgba(226,59,87,.055) 49.8%,rgba(226,59,87,.055) 50.05%,transparent 50.05%),
+             linear-gradient(0deg,transparent 49.8%,rgba(226,59,87,.04) 49.8%,rgba(226,59,87,.04) 50.05%,transparent 50.05%)}
+.hud-tag{position:absolute;bottom:10px;right:24px;z-index:3;font-size:9px;font-weight:800;
+  letter-spacing:1.6px;color:var(--lyco);border:1px solid rgba(226,59,87,.34);
+  border-radius:5px;padding:3px 7px;background:rgba(255,252,246,.72)}
+.hud-tag b{font-size:11px;margin-left:2px}
+.hud-corner{position:absolute;width:11px;height:11px;z-index:3;pointer-events:none;
+  border-color:rgba(226,59,87,.42);border-style:solid;border-width:0}
+.hud-corner.tl{top:9px;left:9px;border-top-width:1.5px;border-left-width:1.5px}
+.hud-corner.tr{top:9px;right:9px;border-top-width:1.5px;border-right-width:1.5px}
+.hud-corner.bl{bottom:9px;left:9px;border-bottom-width:1.5px;border-left-width:1.5px}
+.hud-corner.br{display:none}
+.mission-kana{margin:5px 0 0;font-size:10px;color:#b08383;letter-spacing:.2px}
+.liquid-orb{border-color:rgba(255,255,255,.95);box-shadow:inset 0 2px 12px rgba(196,132,88,.18),0 0 0 5px rgba(226,59,87,.10),0 6px 22px rgba(239,86,112,.28)}
+.liquid-orb.full{box-shadow:inset 0 2px 12px rgba(196,132,88,.15),0 0 0 6px rgba(226,59,87,.20),0 0 34px rgba(239,86,112,.55)}
+.streak-pill{background:rgba(226,59,87,.10);border-color:rgba(226,59,87,.28);color:var(--lyco-deep)}
+.count-badge{color:var(--lyco-deep);background:rgba(226,59,87,.10);border-color:rgba(226,59,87,.26)}
+.panel-head h2 em,.sheet-title em{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.5px;
+  color:var(--lyco);margin-left:6px;vertical-align:1px}
+
+/* 任务卡：左侧绯红便签线 + 任务编号 */
+.task{position:relative;overflow:hidden;padding-left:18px}
+.task::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;
+  background:linear-gradient(180deg,var(--lyco-soft),var(--lyco))}
+.task.done::before{background:#e9d4c8}
+.mission-no{font-size:9.5px;font-weight:800;letter-spacing:.8px;color:var(--lyco);
+  background:rgba(226,59,87,.09);border-radius:5px;padding:2px 6px;margin-right:7px}
+.task.done .check{background:var(--lyco);border-color:var(--lyco);box-shadow:0 0 16px rgba(226,59,87,.45)}
+.task.just-done .check::after{border-color:var(--lyco)}
+.empty-art{color:var(--lyco)}
+
+/* 数据页 */
+.stat-card strong{color:var(--lyco-deep);text-shadow:0 0 20px rgba(226,59,87,.28)}
+.bar{background:linear-gradient(180deg,#ffdca0,var(--primary) 48%,var(--lyco) 100%);box-shadow:0 0 14px rgba(239,86,112,.3)}
+.bar.today{box-shadow:0 0 0 3px rgba(226,59,87,.16),0 0 20px rgba(226,59,87,.42)}
+.bar-label.today{color:var(--lyco-deep)}
+.recent-row i{background:var(--lyco);box-shadow:0 0 10px rgba(226,59,87,.55)}
+
+/* 底部 */
+.tab i{display:block;font-style:normal;font-size:8px;font-weight:600;opacity:.62;letter-spacing:.4px;margin-top:-1px}
+.tab.active{color:var(--lyco-deep)}
+.fab{background:linear-gradient(135deg,#ffb08a,var(--lyco) 78%);border-color:#fff8ec;
+  box-shadow:0 10px 24px rgba(226,59,87,.42),0 0 0 3px rgba(226,59,87,.14)}
+.btn-primary{background:linear-gradient(135deg,#ffb08a,var(--lyco) 82%);box-shadow:0 8px 20px rgba(226,59,87,.3)}
+.switch[aria-checked="true"]{background:var(--lyco)}
+.text-input:focus{border-color:var(--lyco);box-shadow:0 0 0 3px rgba(226,59,87,.16)}
+.toast{border-color:rgba(226,59,87,.22)}
+
+/* 设置页模式卡 */
+.mode-card{display:flex;align-items:center;gap:12px;padding:12px 13px;margin:-6px 0 6px;
+  border-radius:14px;background:linear-gradient(120deg,#fff2ee,#fff8ec);border:1px solid rgba(226,59,87,.18)}
+.mode-card p{margin:0 0 3px;font-size:13px;font-weight:700;color:var(--lyco-deep)}
+.mode-card small{margin:0;font-size:10.5px;color:var(--sub);line-height:1.5;display:block}
+
+/* ALL CLEAR 印章 + 花瓣 */
+.clear-layer{position:fixed;inset:0;z-index:45;pointer-events:none;display:grid;place-items:center;
+  background:radial-gradient(60% 45% at 50% 45%,rgba(255,246,240,.72),transparent 78%)}
+.clear-layer[hidden]{display:none}
+.clear-stamp{display:flex;flex-direction:column;align-items:center;
+  color:var(--lyco-deep);border:3px double var(--lyco);border-radius:50%;
+  width:184px;height:184px;justify-content:center;
+  background:rgba(255,250,244,.9);box-shadow:0 0 0 8px rgba(226,59,87,.10),0 18px 50px rgba(178,60,80,.22);
+  transform:rotate(-9deg) scale(.7);opacity:0;animation:stampIn 1.5s cubic-bezier(.2,1.5,.4,1) forwards}
+.clear-stamp span{font-size:15px;font-weight:800;letter-spacing:6px;opacity:.75}
+.clear-stamp strong{font-size:38px;font-weight:900;letter-spacing:2px;line-height:1.05;
+  background:linear-gradient(180deg,#f4707c,#b3243b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.clear-stamp i{font-style:normal;font-size:10.5px;margin-top:8px;letter-spacing:.6px;color:#a06a6a}
+@keyframes stampIn{0%{transform:rotate(-9deg) scale(.6);opacity:0}
+  22%{transform:rotate(-9deg) scale(1.08);opacity:1}38%{transform:rotate(-9deg) scale(1)}
+  78%{transform:rotate(-9deg) scale(1);opacity:1}100%{transform:rotate(-9deg) scale(1.04);opacity:0}}
+.petal-fall{position:absolute;inset:0;overflow:hidden}
+.petal{position:absolute;top:-24px;width:11px;height:7px;border-radius:80% 10% 80% 10%;
+  background:linear-gradient(135deg,#ff8a9a,#d02d4d);opacity:.9;animation:petalDrop linear forwards}
+@keyframes petalDrop{0%{transform:translate3d(0,-10px,0) rotate(0deg);opacity:0}
+  10%{opacity:.95}100%{transform:translate3d(var(--dx),105vh,0) rotate(var(--rot));opacity:0}}
+
+@media (prefers-reduced-motion:reduce){
+  .clear-stamp{animation-duration:.01s;opacity:1;transform:rotate(-9deg) scale(1)}
+  .petal{display:none}
+  .liquid-orb.celebrate{animation:none}
+}
+
+
+/* ══════════ 更白模式 · Whiter ══════════
+   奶油底收成纯白，柔光斑几乎抹掉，卡片/球/罐/弹层全白；
+   绯红彼岸花、金→橙→红的水、ALL CLEAR 一律不动，对比反而更跳。 */
+:root{
+  --bg:#ffffff; --card:#ffffff; --card2:#faf8fb; --line:#f0ecef;
+  --text:#463236; --sub:#9c868a;
+  --shadow:0 8px 26px rgba(120,80,92,.075);
+}
+html,body{background:#ffffff}
+body::before{background:
+  radial-gradient(58% 28% at 100% 0%,rgba(255,226,230,.26),transparent 74%),
+  radial-gradient(66% 34% at 4% 100%,rgba(255,240,242,.22),transparent 74%)}
+.progress-card{background:linear-gradient(135deg,#ffffff,#fff7f8);border-color:#f2e6e9}
+.progress-card::after{background:radial-gradient(130px 130px at 20% 50%,rgba(255,255,255,.92),transparent 75%)}
+.progress-card::before{background:
+  linear-gradient(90deg,transparent 49.85%,rgba(226,59,87,.04) 49.85%,rgba(226,59,87,.04) 50.05%,transparent 50.05%),
+  linear-gradient(0deg,transparent 49.85%,rgba(226,59,87,.03) 49.85%,rgba(226,59,87,.03) 50.05%,transparent 50.05%)}
+.hud-tag{background:rgba(255,255,255,.88)}
+.mission-kana{color:#bd9da1}
+.quote-line{color:#a98086}
+.liquid-orb{background:#ffffff;border-color:#ffffff;
+  box-shadow:inset 0 2px 12px rgba(196,132,88,.10),0 0 0 5px rgba(226,59,87,.08),0 6px 22px rgba(239,86,112,.20)}
+.liquid-orb.full{box-shadow:inset 0 2px 12px rgba(196,132,88,.10),0 0 0 6px rgba(226,59,87,.18),0 0 34px rgba(239,86,112,.5)}
+.liquid-tank{background:#ffffff;border-color:#f2eaed;box-shadow:inset 0 2px 16px rgba(196,132,88,.075)}
+.orb-text{text-shadow:0 1px 10px rgba(255,255,255,1),0 0 4px rgba(255,255,255,1)}
+.tank-overlay{text-shadow:0 1px 12px rgba(255,255,255,1),0 0 5px rgba(255,255,255,1)}
+.task,.panel,.stat-card{background:#ffffff;border-color:var(--line)}
+.task.done{background:#fcfbfc}
+.check{background:#ffffff;border-color:#ecd8dd}
+.streak-pill,.count-badge{background:rgba(226,59,87,.075);border-color:rgba(226,59,87,.22)}
+.mission-no{background:rgba(226,59,87,.07)}
+.repeat-badge{background:rgba(142,140,216,.10);border-color:rgba(142,140,216,.18)}
+.bar.blank{background:#f3eff1}
+.tabbar{background:rgba(255,255,255,.93);border-top-color:var(--line)}
+.fab{border-color:#ffffff;box-shadow:0 10px 24px rgba(226,59,87,.36),0 0 0 3px rgba(226,59,87,.12)}
+.sheet{background:#ffffff;border-color:var(--line);box-shadow:0 -12px 40px rgba(120,80,92,.14)}
+.sheet-handle{background:#ece0e4}
+.text-input{background:#fbfafb;border-color:var(--line)}
+.text-input:focus{background:#ffffff}
+.btn-ghost{background:#f7f3f5;color:#8a666e}
+.mode-card{background:linear-gradient(120deg,#fff5f6,#ffffff);border-color:rgba(226,59,87,.14)}
+.toast{background:rgba(255,255,255,.97);box-shadow:0 8px 24px rgba(120,80,92,.14)}
+.clear-layer{background:radial-gradient(60% 45% at 50% 45%,rgba(255,255,255,.86),transparent 78%)}
+.clear-stamp{background:rgba(255,255,255,.96)}
+.footnote{color:#b09a9e}
+
+
+/* ══════════ 界面语言切换 · Lang Switch ══════════ */
+.lang-row{margin:0 0 8px;padding:12px 13px;border-radius:14px;
+  background:#fbfafb;border:1px solid var(--line)}
+.lang-head p{margin:0 0 3px;font-size:13px;font-weight:700;color:var(--text)}
+.lang-head small{margin:0;font-size:10.5px;color:var(--sub);line-height:1.5;display:block}
+.lang-chips{display:flex;gap:8px;margin-top:11px}
+.lang-chip{flex:1;height:36px;border-radius:10px;border:1px solid var(--line);
+  background:#ffffff;color:var(--sub);font-size:12.5px;font-weight:700;
+  transition:transform .16s ease,background .2s ease,color .2s ease,box-shadow .2s ease}
+.lang-chip.on{background:linear-gradient(135deg,#ffb08a,var(--lyco) 82%);color:#ffffff;
+  border-color:transparent;box-shadow:0 4px 12px rgba(226,59,87,.28)}
+.lang-chip:active{transform:scale(.95)}
+.tab b{font-weight:inherit;display:block}
+
+/* MISSION 角标移到「今日任务」标题行右侧，进度卡文字恢复完整宽度 */
+.hud-tag{position:static;top:auto;right:auto;bottom:auto;margin-left:auto;flex:none}
+
+
+/* ══════════ 点击音效 · Sound ══════════ */
+.sfx-row{margin:0 0 8px;padding:12px 13px;border-radius:14px;
+  background:#fbfafb;border:1px solid var(--line)}
+.sfx-head{display:flex;align-items:center;gap:10px}
+.sfx-head-text{flex:1;min-width:0}
+.sfx-head p{margin:0 0 3px;font-size:13px;font-weight:700;color:var(--text)}
+.sfx-head small{margin:0;font-size:10.5px;color:var(--sub);line-height:1.5;display:block}
+.sfx-head .switch{flex:none}
+.sfx-chips{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:11px}
+.sfx-chip{grid-column:span 2;min-width:0;height:40px;padding:0 6px;border-radius:10px;
+  border:1px solid var(--line);background:#ffffff;color:var(--sub);
+  font-size:11px;font-weight:700;white-space:nowrap;line-height:1.2;
+  transition:transform .16s ease,background .2s ease,color .2s ease,box-shadow .2s ease}
+.sfx-chip i{display:block;font-style:normal;font-size:9px;opacity:.65;margin-top:2px}
+.sfx-chip:nth-child(4),.sfx-chip:nth-child(5){grid-column:span 3}
+.sfx-chip.on{background:linear-gradient(135deg,#ffb08a,var(--lyco) 82%);color:#fff;
+  border-color:transparent;box-shadow:0 4px 12px rgba(226,59,87,.26)}
+.sfx-chip.playing{animation:sfxPulse .32s ease}
+@keyframes sfxPulse{0%{transform:scale(1)}45%{transform:scale(.9)}100%{transform:scale(1)}}
+.sfx-chip:active{transform:scale(.94)}
+.sfx-clear{margin-top:11px}
+.sfx-clear>p{margin:0 0 7px;font-size:11px;color:var(--sub)}
+.sfx-clear-chips{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.sfx-clear-chips button{height:32px;border-radius:9px;border:1px solid var(--line);
+  background:#fff;color:var(--sub);font-size:10.5px;font-weight:700;white-space:nowrap;
+  transition:transform .16s,background .2s,color .2s}
+.sfx-clear-chips button.on{background:#fff0f2;color:#b22d48;border-color:#e23b57}
+.sfx-clear-chips button:active{transform:scale(.94)}
+.sfx-row.off .sfx-chips,.sfx-row.off .sfx-clear{opacity:.42}
+
+/* 设置项变多后，小屏也能滚到底 */
+.sheet{max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
